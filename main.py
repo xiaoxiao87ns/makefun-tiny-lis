@@ -1,11 +1,13 @@
-import os,bisect as b
+import os,bisect
 f=os.listdir('/input')[0]
-a=list(map(int,open('/input/'+f).read().split()))
-t=a[0];p=1;o=[]
+a=[*map(int,open('/input/'+f).read().split())]
+t=a[0]
+p=1
+o=[]
 for _ in range(t):
  n=a[p];p+=1;s=[]
  for x in a[p:p+n]:
-  i=b.bisect_left(s,x)
+  i=bisect.bisect_left(s,x)
   if i==len(s):s.append(x)
   else:s[i]=x
  p+=n;o.append(str(len(s)))
